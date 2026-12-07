@@ -529,8 +529,8 @@ function drawCorona(ctx, st) {
   ctx.fillStyle = '#2a3a5c';
   ctx.fillRect(290, 156, 300, 16);
   ctx.fillStyle = '#ff6a4a';
-  ctx.fillRect(290, 156, 300 * 0.28, 16);
-  text(ctx, '28%', 600, 170, 13, '#ff9a7a', 'bold');
+  ctx.fillRect(290, 156, 300 * Math.min(1, st.heat / 100), 16);
+  text(ctx, `${st.heat}%`, 600, 170, 13, '#ff9a7a', 'bold');
   // Trim controls, on the frame.
   text(ctx, 'W/S TRIM · B BRAKE · SPACE SCAN', 440, 200, 13, '#cfe6ff', 'bold', 'center');
   // The scan answers mid-frame.

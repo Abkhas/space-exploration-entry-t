@@ -61,10 +61,16 @@ if (shot >= 1 && shot <= 4) {
   const ship = { x: here.x, y: here.y, vx: 0, vy: 0 };
   const keys = new Set();
   let last = performance.now();
+  // The corona run is a second playable view, not just a state change:
+  // pressing R at COMET TALLOW switches the live chart to the corona
+  // close-up for 5 seconds (any key returns to the map sooner).
+  let liveView = 'map';
+  let liveViewUntil = 0;
 
   window.addEventListener('keydown', (e) => {
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
     if (e.repeat) return;
+    if (liveView === 'corona') liveView = 'map';
     keys.add(e.key.toLowerCase());
     const digit = e.key >= '1' && e.key <= '5' ? Number(e.key) - 1 : -1;
     if (digit >= 0 && digit < ROUTE_KEYS.length) {
@@ -78,8 +84,9 @@ if (shot >= 1 && shot <= 4) {
     } else if (e.key.toLowerCase() === 'e') {
       workSite(st);
     } else if (e.key.toLowerCase() === 'r') {
-      if (st.at === 'tallow') coronaRun(st);
-      else if (st.at === 'pale') repair(st);
+      if (st.at === 'tallow') {
+        if (coronaRun(st) === 'ran') { liveView = 'corona'; liveViewUntil = performance.now() + 5000; }
+      } else if (st.at === 'pale') repair(st);
     } else if (e.key.toLowerCase() === 'f') {
       refuel(st);
     }
@@ -110,11 +117,12 @@ if (shot >= 1 && shot <= 4) {
     // chart for a whole session (flying a leg snaps it back).
     ship.x = Math.max(30, Math.min(850, ship.x + ship.vx * dt + 2 * dt));
     ship.y = Math.max(90, Math.min(610, ship.y + ship.vy * dt + 1.5 * dt));
+    if (liveView === 'corona' && now > liveViewUntil) liveView = 'map';
     ctx.save();
     const s = Math.min(canvas.width / 1280, canvas.height / 720);
     ctx.scale(s, s);
     ctx.translate((canvas.width / s - 1280) / 2, (canvas.height / s - 720) / 2);
-    render(ctx, st, 'map', now, { x: ship.x, y: ship.y, angle: Math.atan2(ship.vy + 4, ship.vx + 6) });
+    render(ctx, st, liveView, now, { x: ship.x, y: ship.y, angle: Math.atan2(ship.vy + 4, ship.vx + 6) });
     ctx.restore();
     requestAnimationFrame(frame);
   }
