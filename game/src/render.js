@@ -576,10 +576,10 @@ export function render(ctx, st, view, t = 0, shipPos = null) {
   const pos = shipPos ?? shipPosFor(st, view);
   drawShip(ctx, pos.x, pos.y, pos.angle ?? 0.5, t);
   drawControls(ctx);
-  drawRightPanel(ctx, st, view === 'arrival' ? 'arrival' : view === 'survey' ? 'survey' : 'map');
-  if (view === 'survey') banner(ctx, 'SCAN 100% — SLINGSHOT LANE PLOTTED', 'KESTREL DERELICT FOUND · SITES 1 → 2 · CONTRACTS 0 → 1', 556);
-  if (view === 'arrival' || st.won) banner(ctx, 'THE LAST LIGHT REACHES LUMEN', 'CHARTS DELIVERED · CONTRACTS 3 → 4 · THE LIGHT LIVES', 556);
-  if (st.lost) banner(ctx, 'THE LIGHT WENT OUT', 'SOL 24 — LUMEN IS DARK', 556);
+  drawRightPanel(ctx, st, (view === 'arrival' || st.won) ? 'arrival' : view === 'survey' ? 'survey' : 'map');
+  if (view === 'survey') banner(ctx, 'SCAN 100% — SLINGSHOT LANE PLOTTED', 'KESTREL DERELICT FOUND · SITES 1 → 2 · CONTRACTS 0 → 1', 540);
+  if (view === 'arrival' || st.won) banner(ctx, 'THE LAST LIGHT REACHES LUMEN', 'CHARTS DELIVERED · CONTRACTS 3 → 4 · THE LIGHT LIVES', 540);
+  if (st.lost) banner(ctx, 'THE LIGHT WENT OUT', 'SOL 24 — LUMEN IS DARK', 540);
   drawBottomBar(ctx, st);
   drawTop(ctx, st);
 }
