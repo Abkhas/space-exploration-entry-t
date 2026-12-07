@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Light</title>
+<!--
+  THE LAST LIGHT — Captain Mara Voss flies the light-sail courier
+  MERIDIAN ahead of the expanding shockwave of the dying red giant
+  VESK, carrying the last star-charts to the final habitable world,
+  LUMEN, before the light goes out. The map IS a star chart that is
+  also a place: VESK burning huge off the left edge, its shell
+  creeping across the chart, the CINDER BELT asteroid field, a comet
+  with a tail a third of the frame long, stations with lit rings —
+  and SABLE STATION, already swallowed by the shell.
+
+  What it is: a complete space exploration game in static files.
+  - A ship flown on a map of space: MERIDIAN on the VESK chart,
+    seven places worth reaching, one (SABLE STATION) already lost.
+  - Resources that make a route a decision: FUEL 57/70, HULL, CREW,
+    HEAT, MASS (salvage makes every later leg dearer), SITES,
+    CONTRACTS, and the SHOCKWAVE in AU — plus a priced route, 41
+    FUEL direct against 26 on the slingshot.
+  - Decisions that interlock: burn costs FUEL, sailing close to VESK
+    charges the sail for free but raises HEAT, HEAT damages HULL,
+    repairs cost FUEL and sols; salvage adds MASS and shrinks the
+    range ring; the scan plots a new lane and unlocks a contract.
+  - Discoveries that change the next move: the CINDER scan plots the
+    slingshot lane and finds the KESTREL derelict; the corona run
+    locks the LUMEN beacon.
+  - A log of what was found, on every screen.
+
+  How to play: WASD thrusts with drift and a lit sail. 1-5 selects
+  a world in route order, ENTER flies the priced leg. SPACE scans at
+  CINDER BELT. E works the site (salvage KESTREL, rescue the SABLE
+  pod). R runs the corona at COMET TALLOW, or repairs at PALE HARBOR.
+  F refuels at PALE HARBOR. Reach LUMEN with CONTRACTS 3 to deliver
+  the last charts home.
+-->
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #070a18; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="The Last Light: fly light-sail courier Meridian ahead of the shockwave of dying star Vesk, carrying the last star-charts to Lumen before the light goes out"></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
